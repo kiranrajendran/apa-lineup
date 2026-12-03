@@ -63,7 +63,7 @@ function calculate(){const cap=+document.getElementById('cap').value||23,min=+do
   results.innerHTML=`<div class="empty">${msg}</div>`;
 }}
 function setMode(m){mode=m;teamMode.classList.toggle('active',m==='team');genericMode.classList.toggle('active',m==='generic');teamTab.classList.toggle('active',m==='team');genericTab.classList.toggle('active',m==='generic');calculate()}
-teamTab.onclick=()=>setMode('team');genericTab.onclick=()=>setMode('generic');cap.oninput=calculate;minCap.oninput=calculate;replay.onchange=calculate;reset.onclick=()=>{selectedPlayers.clear();skillLevels.forEach(s=>genericCounts[s]=0);cap.value=23;minCap.value=0;replay.checked=false;renderRoster();renderCounters();calculate()};renderRoster();renderCounters();calculate();
+document.addEventListener('keydown',e=>{if(mode!=='generic'||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;if(/^[1-9]$/.test(e.key)){const b=document.querySelector(`button[data-s="${e.key}"][data-d="1"]`);if(b)b.click()}});teamTab.onclick=()=>setMode('team');genericTab.onclick=()=>setMode('generic');cap.oninput=calculate;minCap.oninput=calculate;replay.onchange=calculate;reset.onclick=()=>{selectedPlayers.clear();skillLevels.forEach(s=>genericCounts[s]=0);cap.value=23;minCap.value=0;replay.checked=false;renderRoster();renderCounters();calculate()};renderRoster();renderCounters();calculate();
 </script>
 </body>
 </html>
